@@ -1,0 +1,72 @@
+{
+  "stack": [
+    {
+      "group": "BI & Visualisation",
+      "items": [
+        "Power BI · DAX",
+        "Looker Studio",
+        "Excel",
+        "Google Sheets"
+      ]
+    },
+    {
+      "group": "Data & SQL",
+      "items": [
+        "SQL",
+        "PostgreSQL",
+        "MySQL",
+        "Snowflake · Databricks"
+      ]
+    },
+    {
+      "group": "Code",
+      "items": [
+        "Python",
+        "Jupyter",
+        "HTML · CSS · JavaScript"
+      ]
+    },
+    {
+      "group": "Workflow",
+      "items": [
+        "Git & GitHub",
+        "VS Code",
+        "Google Gemini"
+      ]
+    }
+  ],
+  "roadmap": [
+    {
+      "phase": "Phase 1",
+      "title": "Foundation",
+      "current": true,
+      "items": [
+        "SQL fundamentals",
+        "Data visualisation & dashboards",
+        "Power BI projects",
+        "AI basics"
+      ]
+    },
+    {
+      "phase": "Phase 2",
+      "title": "Growth",
+      "current": false,
+      "items": [
+        "Python for analysis",
+        "Advanced DAX",
+        "Statistics",
+        "End-to-end projects"
+      ]
+    },
+    {
+      "phase": "Phase 3",
+      "title": "Next level",
+      "current": false,
+      "items": [
+        "Data engineering",
+        "AWS / Azure",
+        "Junior BI analyst role"
+      ]
+    }
+  ]
+}

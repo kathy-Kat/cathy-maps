@@ -1,0 +1,143 @@
+{
+  "projects": [
+    {
+      "slug": "car-sales-data-analysis",
+      "title": "Car Sales Data Analysis",
+      "category": "SQL Analysis",
+      "art": "bars",
+      "summary": "End-to-end SQL and Power BI analysis of car sales, pricing and manufacturer trends.",
+      "description": "An end-to-end project that starts with raw car sales data in MySQL and ends with an interactive Power BI report. The data was explored and cleaned in SQL, then modelled and visualised to compare pricing and sales performance across manufacturers.",
+      "highlights": [
+        "Data exploration and cleaning in MySQL",
+        "Pricing and manufacturer trend analysis",
+        "Interactive Power BI report"
+      ],
+      "tools": [
+        "MySQL",
+        "SQL",
+        "Power BI"
+      ],
+      "github": "https://github.com/kathy-Kat/Car-Sales-Data-Analysis",
+      "stars": 1,
+      "image": "",
+      "live": "",
+      "featured": true
+    },
+    {
+      "slug": "regional-sales-sql-analysis",
+      "title": "Regional Sales SQL Analysis",
+      "category": "SQL Analysis",
+      "art": "pipeline",
+      "summary": "E-commerce regional sales dataset — exploration, cleaning, data quality checks and ETL concepts.",
+      "description": "A SQL-first business analysis of an e-commerce regional sales dataset. The project works through data exploration, cleaning and data quality checks, and applies ETL concepts as part of a modern data stack workflow.",
+      "highlights": [
+        "Data exploration and profiling",
+        "Cleaning and data quality checks",
+        "ETL concepts on a modern data stack"
+      ],
+      "tools": [
+        "PostgreSQL",
+        "SQL",
+        "Snowflake",
+        "ETL"
+      ],
+      "github": "https://github.com/kathy-Kat/Modern-Data-Stack-Projects-Power-BI-SQL-Snowflake-ETL-",
+      "stars": 0,
+      "image": "",
+      "live": "",
+      "featured": true
+    },
+    {
+      "slug": "regional-sales-customer-insights",
+      "title": "Regional Sales & Customer Insights",
+      "category": "Data Visualisation",
+      "art": "donut",
+      "summary": "Dashboard on regional sales, satisfaction, returns and customer feedback — 12 months of synthetic e-commerce data.",
+      "description": "A Google Looker Studio dashboard built on a 12-month synthetic e-commerce dataset generated with Google Gemini. It brings together regional sales, customer satisfaction, returns and feedback so performance and customer experience can be read side by side.",
+      "highlights": [
+        "Regional sales performance",
+        "Customer satisfaction and returns",
+        "Customer feedback analysis"
+      ],
+      "tools": [
+        "Looker Studio",
+        "Google Sheets",
+        "Gemini"
+      ],
+      "github": "https://github.com/kathy-Kat/Regional-sales-customer-insights",
+      "stars": 0,
+      "image": "",
+      "live": "",
+      "featured": true
+    },
+    {
+      "slug": "global-sales-analytics",
+      "title": "Global Sales Analytics",
+      "category": "Business Intelligence",
+      "art": "line",
+      "summary": "Interactive BI report on global sales by product, segment, country and time.",
+      "description": "An interactive Power BI report exploring global sales performance. Users can slice revenue and sales trends by product, customer segment, country and time period.",
+      "highlights": [
+        "Sales by product and segment",
+        "Country-level performance",
+        "Time-based trend analysis"
+      ],
+      "tools": [
+        "Power BI",
+        "DAX",
+        "Data modelling"
+      ],
+      "github": "https://github.com/kathy-Kat/Globals-Sales-Analytics",
+      "stars": 1,
+      "image": "",
+      "live": "",
+      "featured": true
+    },
+    {
+      "slug": "manchester-city-2023-24",
+      "title": "Manchester City 2023/24",
+      "category": "Sports Analytics",
+      "art": "pitch",
+      "summary": "Premier League season dashboard: squad performance, player efficiency, finances and results.",
+      "description": "A Power BI dashboard analysing Manchester City’s 2023/24 Premier League season, built with DAX measures. It covers squad performance, player efficiency, club finances and match results.",
+      "highlights": [
+        "Squad and player efficiency",
+        "Club finances",
+        "Match results"
+      ],
+      "tools": [
+        "Power BI",
+        "DAX",
+        "Sports analytics"
+      ],
+      "github": "https://github.com/kathy-Kat/Manchester-City-2023-24-PL-Analytics",
+      "stars": 2,
+      "image": "",
+      "live": "",
+      "featured": true
+    },
+    {
+      "slug": "tottenham-hotspur-2025-26",
+      "title": "Tottenham Hotspur 2025/26",
+      "category": "Sports Analytics",
+      "art": "radar",
+      "summary": "Premier League dashboard: squad performance, finances, player attributes and positional stats.",
+      "description": "A Power BI dashboard on Tottenham Hotspur’s 2025/26 Premier League campaign, looking at squad performance, finances, player attributes and positional statistics.",
+      "highlights": [
+        "Squad performance",
+        "Player attributes",
+        "Positional statistics and finances"
+      ],
+      "tools": [
+        "Power BI",
+        "DAX",
+        "Sports analytics"
+      ],
+      "github": "https://github.com/kathy-Kat/Tottenham-Spurs-2025-26-PL-",
+      "stars": 1,
+      "image": "",
+      "live": "",
+      "featured": true
+    }
+  ]
+}

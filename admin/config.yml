@@ -1,0 +1,75 @@
+# ===================================================================
+# Admin (Decap CMS) settings
+# Change "repo" below to your GitHub repository for this website.
+# ===================================================================
+backend:
+  name: github
+  repo: kathy-Kat/cathy-maps        # <-- your-github-username/your-repo-name
+  branch: main
+  base_url: https://api.netlify.com # sign-in with GitHub through Netlify
+
+# Lets you use the admin on your own computer (run: npx decap-server)
+local_backend: true
+
+media_folder: images/uploads
+public_folder: /images/uploads
+
+collections:
+  - name: content
+    label: Website content
+    files:
+      # ---------------- Projects ----------------
+      - name: projects
+        label: Projects
+        file: data/projects.json
+        fields:
+          - name: projects
+            label: Projects
+            label_singular: Project
+            widget: list
+            summary: "{{fields.title}}"
+            fields:
+              - { name: title, label: Project title, widget: string }
+              - { name: slug, label: "Page address (lowercase-with-dashes)", widget: string }
+              - name: category
+                label: Category
+                widget: select
+                options: [Business Intelligence, SQL Analysis, Data Visualisation, Sports Analytics]
+              - { name: summary, label: Short summary (shown on cards), widget: text }
+              - { name: description, label: Full description (project page), widget: text }
+              - { name: highlights, label: Highlights, widget: list, field: { name: item, label: Highlight, widget: string } }
+              - { name: tools, label: Tools, widget: list, field: { name: tool, label: Tool, widget: string } }
+              - { name: image, label: Dashboard screenshot (optional), widget: image, required: false }
+              - name: art
+                label: Card artwork (used when there's no screenshot)
+                widget: select
+                options: [bars, pipeline, donut, line, pitch, radar]
+                default: bars
+              - { name: github, label: GitHub link, widget: string, required: false }
+              - { name: live, label: Live dashboard link, widget: string, required: false }
+              - { name: stars, label: GitHub stars, widget: number, default: 0, required: false }
+              - { name: featured, label: Show on home page, widget: boolean, default: true }
+
+      # ---------------- Skills & roadmap ----------------
+      - name: skills
+        label: Skills & Roadmap
+        file: data/skills.json
+        fields:
+          - name: stack
+            label: Tech stack
+            label_singular: Group
+            widget: list
+            summary: "{{fields.group}}"
+            fields:
+              - { name: group, label: Group name, widget: string }
+              - { name: items, label: Tools, widget: list, field: { name: item, label: Tool, widget: string } }
+          - name: roadmap
+            label: Roadmap
+            label_singular: Phase
+            widget: list
+            summary: "{{fields.phase}} — {{fields.title}}"
+            fields:
+              - { name: phase, label: Phase label, widget: string }
+              - { name: title, label: Title, widget: string }
+              - { name: current, label: "Current phase (shows NOW badge)", widget: boolean, default: false }
+              - { name: items, label: Goals, widget: list, field: { name: item, label: Goal, widget: string } }
