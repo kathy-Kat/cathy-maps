@@ -1,0 +1,314 @@
+# Deployment Guide — Portfolio Website (GitHub + Netlify + Admin)
+
+**Author:** Catherine Maponya · **Created:** December 2026
+**Live site:** https://cathy-maps.netlify.app · **Admin:** https://cathy-maps.netlify.app/admin
+**Repository:** https://github.com/kathy-Kat/cathy-maps
+
+A step-by-step memo of how this portfolio was put online, from local files to a live site with an admin editor. Use it to repeat the process for a new site or to troubleshoot this one.
+
+---
+
+## Contents
+
+1. [How it all fits together](#1-how-it-all-fits-together)
+2. [The website files](#2-the-website-files)
+3. [Upload the files to GitHub](#3-upload-the-files-to-github)
+4. [Deploy the site on Netlify](#4-deploy-the-site-on-netlify)
+5. [Set up admin access (GitHub login)](#5-set-up-admin-access-github-login)
+6. [Using the admin page](#6-using-the-admin-page)
+7. [Editing on GitHub](#7-editing-on-github)
+8. [Changing the colour scheme](#8-changing-the-colour-scheme)
+9. [Troubleshooting](#9-troubleshooting)
+10. [Quick reference](#10-quick-reference)
+
+---
+
+## 1. How it all fits together
+
+```
+Your files  ──upload──▶  GitHub (stores the files)  ──auto-deploy──▶  Netlify (live website)
+                              ▲
+                              └──── Admin page (/admin) saves edits here
+```
+
+- **GitHub** is the main copy of the website files.
+- **Netlify** watches the GitHub repository and republishes the site automatically, about a minute after every change.
+- **Admin (Decap CMS)** is an editor at `/admin`. It saves your changes to GitHub, which triggers Netlify to update the site.
+
+> **Golden rule:** after the first upload, make changes on GitHub or in the admin page, **not** in the folder on your computer. Re-uploading old local files can overwrite newer changes.
+
+---
+
+## 2. The website files
+
+The site is plain HTML, CSS and JavaScript. Nothing needs to be installed or built.
+
+```
+cathy-maps/
+├── admin/
+│   ├── config.yml       Admin settings (which repo, which fields can be edited)
+│   └── index.html       Loads the admin editor
+├── css/
+│   └── style.css        All colours, fonts and layout
+├── data/
+│   ├── projects.json    Projects (edited in admin)
+│   └── skills.json      Tech stack + roadmap (edited in admin)
+├── js/
+│   └── main.js          Builds project cards, filters and skills from /data
+├── index.html           Home page
+├── projects.html        All projects + filters
+├── project.html         Single project page (project.html?p=project-slug)
+├── skills.html          Tech stack + 2026 roadmap
+├── about.html           About me
+├── contact.html         Contact details
+└── README.md            Repository description
+```
+
+**Viewing locally:** double-clicking `index.html` will **not** show the projects. The browser blocks loading the `/data` files that way. Use the **Live Server** extension in VS Code instead: right-click `index.html` → **Open with Live Server**.
+
+---
+
+## 3. Upload the files to GitHub
+
+### 3.1 Create the repository
+
+1. Go to **github.com** → click **+** (top right) → **New repository**.
+2. **Repository name:** `cathy-maps`. The admin settings in `admin/config.yml` use this exact name.
+3. **Description:** `Personal data & BI analytics portfolio`.
+4. Choose **Public**.
+5. Leave **Add a README** **unticked**, because you'll upload your own.
+6. Leave the licence as **None**. With no licence, you keep all rights to your work.
+7. Click **Create repository**.
+
+### 3.2 Upload the files
+
+1. On the new (empty) repository page, click **"uploading an existing file"**.
+2. In File Explorer, open the website folder and select **everything inside it**:
+   - Folders: `admin`, `css`, `data`, `js`
+   - Files: the 6 `.html` files and `README.md`
+   - **Don't** select the outer folder itself, or any unrelated folders (e.g. "Claude outputs").
+3. **Drag all of them together** into the upload box. Drag the **folders themselves**, not the files from inside them. Tip: click the first item, then hold **Ctrl** and click the rest.
+4. Check the upload list. Files inside folders appear with a path, which is correct:
+
+   ```
+   README.md          /admin/config.yml
+   about.html         /admin/index.html
+   contact.html       /css/style.css
+   index.html         /data/projects.json
+   project.html       /data/skills.json
+   projects.html      /js/main.js
+   skills.html
+   ```
+
+   **13 files in total.** If anything is missing (often `/js/main.js`), drag that folder in again.
+5. Commit message: `First version of portfolio site` → **Commit changes**.
+
+### 3.3 Check the result
+
+The repository's main page should show the **folders at the top** (`admin`, `css`, `data`, `js`), then the files, with the README displayed underneath.
+
+❌ If you see a single `cathy-maps` folder, you uploaded the outer folder. Delete the repository and upload again.
+
+---
+
+## 4. Deploy the site on Netlify
+
+### 4.1 Connect Netlify to GitHub
+
+1. Go to **app.netlify.com** and sign up / log in **with GitHub**.
+2. Your account's **Connected accounts** should show **GitHub: kathy-Kat**. This only links your accounts; it doesn't publish anything yet.
+
+### 4.2 Import the repository
+
+1. Click **Add new project** (or **Add new site**) → **Import an existing project** → **GitHub**.
+2. If GitHub shows **"Netlify by Netlify wants access to your GitHub account"**, click **Authorize**. This is Netlify's official app and redirects to `api.netlify.com`.
+3. If asked to install the Netlify app on GitHub, choose **Only select repositories** → `cathy-maps` → **Install**.
+4. Pick **cathy-maps** from the repository list.
+   - Can't see it? Click **Configure the Netlify app on GitHub** and give it access to the repository.
+
+### 4.3 Configure and deploy
+
+| Setting | Value |
+|---|---|
+| Project name | `cathy-maps` (becomes `cathy-maps.netlify.app`) |
+| Branch to deploy | `main` |
+| Base directory | *leave empty* |
+| Build command | *leave empty* |
+| Publish directory | *leave empty* (or `.`) |
+| Functions directory | *leave the default* |
+| Environment variables | *none needed: skip* |
+
+Click **Deploy**. After about a minute the project overview shows **Published** and the live link.
+
+To rename the link later: **Project configuration → Change project name**.
+
+---
+
+## 5. Set up admin access (GitHub login)
+
+The admin page needs permission to save to your GitHub repository. You create a "login key" (OAuth App) on GitHub and give it to Netlify.
+
+> ⚠️ **Common mix-up:** Netlify also has an "OAuth applications" page in your **user settings**. That's the wrong one: it's for building apps on Netlify's API. The OAuth App is created on **GitHub**.
+
+### 5.1 Create the OAuth App on GitHub
+
+1. Go to **https://github.com/settings/applications/new**
+   (or: profile picture → **Settings** → **Developer settings** → **OAuth Apps** → **New OAuth App**).
+2. Fill in:
+
+   | Field | Value |
+   |---|---|
+   | Application name | `Cathy Maps Admin` |
+   | Homepage URL | `https://cathy-maps.netlify.app` |
+   | Redirect URI (callback URL) | `https://api.netlify.com/auth/done` |
+   | Allow wildcard matching | ☐ unticked |
+   | Enable Device Flow | ☐ unticked |
+   | Expire user access tokens | ☐ **untick this**. Otherwise you'll keep getting logged out of the admin. |
+
+3. Click **Register application**.
+4. Copy the **Client ID**: a shorter code (often starting `Ov23…`), always visible.
+5. Click **Generate a new client secret** and copy it **immediately**. It's a longer code and is shown **only once**.
+   - Lost it? Just generate a new one.
+
+> 🔒 Never share the Client Secret with anyone or commit it to GitHub.
+
+### 5.2 Add the keys to Netlify
+
+1. In Netlify, open your **project** (not your user settings): **Projects → cathy-maps → Project configuration → Access & security → OAuth**.
+2. Click **Install provider** → choose **GitHub**.
+   - If GitHub **isn't in the dropdown**, it's already installed. Close the popup, click the arrow (⌄) next to **GitHub** in the list, and check its keys.
+3. Paste:
+   - **Key** ← Client ID
+   - **Secret** ← Client Secret
+4. Click **Install** / **Save**.
+
+### 5.3 Check the admin config
+
+`admin/config.yml` must point to the right repository:
+
+```yaml
+backend:
+  name: github
+  repo: kathy-Kat/cathy-maps        # your-username/your-repo-name
+  branch: main
+  base_url: https://api.netlify.com
+```
+
+If you rename the repository, update the `repo:` line.
+
+### 5.4 Test it
+
+1. Go to **https://cathy-maps.netlify.app/admin/** (with the slash at the end).
+2. You'll see the **Decap** logo and **Login with GitHub** → click it.
+3. A pop-up opens. Approve it. (If nothing happens, allow pop-ups for the site via the icon in the address bar.)
+4. You should see **Collections → Website content → Projects / Skills & Roadmap**. ✅
+
+---
+
+## 6. Using the admin page
+
+**Where:** https://cathy-maps.netlify.app/admin (bookmark it with **Ctrl + D**), or the **Admin** link in the footer of every page.
+
+| You can… | Where in admin |
+|---|---|
+| Add / edit / remove projects | Website content → **Projects** |
+| Upload a dashboard screenshot | Project → *Dashboard screenshot* |
+| Change tools, descriptions, highlights, GitHub link | Project fields |
+| Choose which projects show on the home page | Project → *Show on home page* |
+| Update tech stack | Website content → **Skills & Roadmap** |
+| Move the **NOW** badge to the next roadmap phase | Roadmap → *Current phase* |
+
+After editing: **Publish → Publish now**. The live site updates in about a minute.
+
+---
+
+## 7. Editing on GitHub
+
+Use GitHub for everything the admin can't change: page text, contact details, colours, layout.
+
+| What to change | File |
+|---|---|
+| Colours, fonts, spacing | `css/style.css` |
+| Home page intro, stats | `index.html` |
+| About text | `about.html` |
+| Contact details | `contact.html` (and the contact box in `index.html`) |
+| Navigation / footer | every `.html` file |
+
+### Option A: Single file (pencil)
+
+1. Open the file on GitHub → click the **pencil icon** (Edit).
+2. Make the change (**Ctrl + F** to find text).
+3. **Commit changes**.
+
+### Option B: Several files at once (browser editor)
+
+Use this when the same change is needed in many files, e.g. the footer (it's on every page).
+
+1. Open **https://github.dev/kathy-Kat/cathy-maps**
+   (or press **`.`** on the repository page, without clicking into a text box first).
+2. **Ctrl + Shift + H** → *Replace in files*. Type the text to find, and the replacement (leave empty to delete).
+3. Check the result count (e.g. "6 results in 6 files") → click the **Replace All** icon → confirm.
+4. **Source Control** icon (left, branch symbol) → type a message → **Commit & Push** (click **Yes/Always** if asked to stage changes).
+
+---
+
+## 8. Changing the colour scheme
+
+All colours are labelled at the top of `css/style.css`:
+
+```css
+:root{
+  /* ===== COLOUR SCHEME — change these to recolour the whole site ===== */
+  --paper:#f6f5f0;      /* page background */
+  --ink:#17122b;        /* headings, dark buttons */
+  --blue:#5b2cff;       /* main accent: italic words, links, NOW badge */
+  --orange:#ffd23f;     /* second accent: sticker, circle, group labels */
+  --dark:#17122b;       /* dark sections: tech stack, code box */
+  --cta:#5b2cff;        /* contact box background */
+  ...
+}
+```
+
+Edit the colour codes after the colons → commit. Current scheme: **Violet & Lemon**.
+
+To replace the whole file: open the new `style.css` locally → **Ctrl + A**, **Ctrl + C** → on GitHub, pencil on `css/style.css` → **Ctrl + A**, **Ctrl + V** → **Commit changes**.
+
+Changes not showing? Press **Ctrl + F5** to clear the browser's old version.
+
+---
+
+## 9. Troubleshooting
+
+| Problem | Cause / fix |
+|---|---|
+| A `.zip` opens as text in VS Code | Never open a zip in VS Code. Right-click → **Extract All**, then **File → Open Folder**. |
+| Projects don't show when opening `index.html` | Opened by double-click. Use **Live Server**, or view the live site. |
+| Repository shows one `cathy-maps` folder | Outer folder was uploaded. Upload the **contents** instead. |
+| Site has no styling / no projects | `css`, `js` or `data` folder missing from GitHub. Upload the folder. |
+| `/admin` shows "Page not found" | Check the address: `cathy-maps.netlify.app/admin/`. |
+| GitHub missing from Netlify's provider dropdown | Already installed. Edit it in the OAuth list instead. |
+| "Login with GitHub" does nothing | Pop-up blocked. Allow pop-ups for the site. |
+| Keep getting logged out of admin | "Expire user access tokens" is ticked in the GitHub OAuth App. Untick it. |
+| Pressing `.` on GitHub does nothing | Go to `github.dev/kathy-Kat/cathy-maps` directly. |
+| Live site didn't update | Wait ~1 min, then **Ctrl + F5**. Check Netlify → **Deploys** for errors. |
+| "Powered by Netlify" badge covers the footer Admin link | Use the `/admin` link or bookmark directly. |
+
+---
+
+## 10. Quick reference
+
+| What | Link |
+|---|---|
+| Live site | https://cathy-maps.netlify.app |
+| Admin | https://cathy-maps.netlify.app/admin |
+| Repository | https://github.com/kathy-Kat/cathy-maps |
+| Browser editor | https://github.dev/kathy-Kat/cathy-maps |
+| Netlify dashboard | https://app.netlify.com |
+| GitHub OAuth Apps | https://github.com/settings/developers |
+| OAuth callback URL | `https://api.netlify.com/auth/done` |
+
+**Where to make changes**
+
+- Projects, skills, roadmap → **Admin**
+- Text, colours, layout → **GitHub** (pencil or github.dev)
+- The folder on your computer → backup only; don't re-upload it over newer changes
