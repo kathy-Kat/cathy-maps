@@ -17,14 +17,49 @@
 </div></header>
 
 <main>
-<div class="wrap page"><span class="status"><span class="dot"></span>OPEN TO WORK · REMOTE · HYBRID · ONSITE</span><h1>Have a role or project<br><em>in mind?</em></h1><p class="lead">I'm looking for Junior Data / BI Analyst opportunities and always happy to talk data. Based in Johannesburg, South Africa.</p></div>
-<section style="padding-top:20px"><div class="wrap contact">
-  <div><span class="mono">Get in touch</span><h2>Let's build something<br><em>with your data.</em></h2></div>
-  <div class="links">
-    <a href="mailto:crmaponya@gmail.com">crmaponya@gmail.com <span>↗</span></a>
-    <a href="https://linkedin.com/in/kathy-maps" target="_blank">LinkedIn <span>↗</span></a>
-    <a href="https://github.com/kathy-Kat" target="_blank">GitHub · kathy-Kat <span>↗</span></a>
+<div class="wrap page">
+  <span class="status"><span class="dot"></span>OPEN TO WORK · REMOTE · HYBRID · ONSITE</span>
+  <h1>Have a role or project<br><em>in mind?</em></h1>
+  <p class="lead">I'm looking for Junior Data / BI Analyst opportunities and always happy to talk data. Send me a message or reach me directly.</p>
+</div>
+
+<!-- ===== CONTACT FORM (handled by Netlify Forms) ===== -->
+<section class="tight"><div class="wrap contact-grid">
+
+  <form class="form-card" id="contact-form" name="contact" method="POST" data-netlify="true" netlify-honeypot="bot-field">
+    <input type="hidden" name="form-name" value="contact">
+    <p class="hidden-field"><label>Leave this empty: <input name="bot-field"></label></p>
+
+    <span class="mono">Send a message</span>
+    <div class="form-row">
+      <label>Your name<input type="text" name="name" required placeholder="Jane Smith"></label>
+      <label>Email<input type="email" name="email" required placeholder="jane@company.com"></label>
+    </div>
+    <label>What's it about?
+      <select name="topic">
+        <option>Job opportunity / interview</option>
+        <option>Internship or graduate programme</option>
+        <option>Freelance dashboard or data project</option>
+        <option>Feedback on my projects</option>
+        <option>Mentorship or networking</option>
+        <option>Something else</option>
+      </select>
+    </label>
+    <label>Message<textarea name="message" rows="6" required placeholder="Tell me a bit about the role or project..."></textarea></label>
+    <button class="btn btn-dark" type="submit">Send message →</button>
+    <p class="form-status" id="form-status" role="status"></p>
+  </form>
+
+  <div class="contact contact-side">
+    <div><span class="mono">Or reach me directly</span><h2>Let's talk<br><em>data.</em></h2></div>
+    <div class="links">
+      <a href="mailto:crmaponya@gmail.com">crmaponya@gmail.com <span>↗</span></a>
+      <a href="https://linkedin.com/in/kathy-maps" target="_blank">LinkedIn <span>↗</span></a>
+      <a href="https://github.com/kathy-Kat" target="_blank">GitHub · kathy-Kat <span>↗</span></a>
+    </div>
+    <p class="side-note">Based in Johannesburg, South Africa</p>
   </div>
+
 </div></section>
 </main>
 

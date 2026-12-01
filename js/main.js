@@ -119,3 +119,20 @@ if (detail) {
 
 // ---------- Footer year ----------
 document.querySelectorAll('.year').forEach(function (el) { el.textContent = new Date().getFullYear(); });
+
+// ---------- Contact form (sends to Netlify Forms without leaving the page) ----------
+var form = document.getElementById('contact-form');
+if (form) {
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var status = document.getElementById('form-status'), btn = form.querySelector('button');
+    btn.disabled = true; btn.textContent = 'Sending…'; status.className = 'form-status'; status.textContent = '';
+    fetch('/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams(new FormData(form)).toString() })
+      .then(function (r) {
+        if (!r.ok) throw new Error();
+        form.reset(); status.className = 'form-status ok'; status.textContent = '✓ Thanks! Your message was sent. I\'ll get back to you soon.';
+      })
+      .catch(function () { status.className = 'form-status err'; status.textContent = 'Something went wrong. Please email me directly at crmaponya@gmail.com.'; })
+      .finally(function () { btn.disabled = false; btn.textContent = 'Send message →'; });
+  });
+}
