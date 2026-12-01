@@ -2,7 +2,7 @@
 
 Personal portfolio website showcasing my data analytics and business intelligence projects in **SQL, Power BI and Looker Studio**.
 
-🔗 **Live site:** _add your Netlify link here_
+🔗 **Live site:** https://cathy-maps.netlify.app
 
 ## About me
 BSc Mathematics & Information Systems student working towards a **Junior Data / BI Analyst** role. I'm interested in business intelligence, data storytelling and football analytics.
