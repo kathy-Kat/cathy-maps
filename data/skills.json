@@ -4,6 +4,7 @@
       "group": "BI & Visualisation",
       "items": [
         "Power BI · DAX",
+        "Tableau",
         "Looker Studio",
         "Excel",
         "Google Sheets"
@@ -12,10 +13,10 @@
     {
       "group": "Data & SQL",
       "items": [
-        "SQL",
         "PostgreSQL",
         "MySQL",
-        "Snowflake · Databricks"
+        "Databricks",
+        "Snowflake"
       ]
     },
     {
@@ -31,6 +32,7 @@
       "items": [
         "Git & GitHub",
         "VS Code",
+        "Claude AI",
         "Google Gemini"
       ]
     }
@@ -64,8 +66,8 @@
       "current": false,
       "items": [
         "Data engineering",
-        "AWS / Azure",
-        "Junior BI analyst role"
+        "AWS / Azure database management",
+        "Junior BI/ Data analyst role"
       ]
     }
   ]
