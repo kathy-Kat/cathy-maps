@@ -16,10 +16,11 @@ A step-by-step memo of how this portfolio was put online, from local files to a 
 4. [Deploy the site on Netlify](#4-deploy-the-site-on-netlify)
 5. [Set up admin access (GitHub login)](#5-set-up-admin-access-github-login)
 6. [Using the admin page](#6-using-the-admin-page)
-7. [Editing on GitHub](#7-editing-on-github)
-8. [Changing the colour scheme](#8-changing-the-colour-scheme)
-9. [Troubleshooting](#9-troubleshooting)
-10. [Quick reference](#10-quick-reference)
+7. [Contact form (Netlify Forms)](#7-contact-form-netlify-forms)
+8. [Editing on GitHub](#8-editing-on-github)
+9. [Changing the colour scheme](#9-changing-the-colour-scheme)
+10. [Troubleshooting](#10-troubleshooting)
+11. [Quick reference](#11-quick-reference)
 
 ---
 
@@ -60,7 +61,7 @@ cathy-maps/
 ├── project.html         Single project page (project.html?p=project-slug)
 ├── skills.html          Tech stack + 2026 roadmap
 ├── about.html           About me
-├── contact.html         Contact details
+├── contact.html         Contact form + contact details
 └── README.md            Repository description
 ```
 
@@ -222,7 +223,66 @@ After editing: **Publish → Publish now**. The live site updates in about a min
 
 ---
 
-## 7. Editing on GitHub
+## 7. Contact form (Netlify Forms)
+
+The Contact page has a form (name, email, topic, message). Netlify collects the messages and emails them to you. No extra service is needed.
+
+### 7.1 How the form is built (`contact.html`)
+
+The form needs these parts for Netlify to recognise it:
+
+```html
+<form id="contact-form" name="contact" method="POST" data-netlify="true" netlify-honeypot="bot-field">
+  <input type="hidden" name="form-name" value="contact">
+  <p class="hidden-field"><label>Leave this empty: <input name="bot-field"></label></p>
+  ...name, email, topic, message fields...
+</form>
+```
+
+- `data-netlify="true"` tells Netlify to handle the form.
+- `name="contact"` and the hidden `form-name` must match.
+- `bot-field` is a hidden spam trap. Real visitors never see it.
+- `js/main.js` sends the form in the background and shows **"✓ Thanks! Your message was sent"** without leaving the page.
+
+**Topic options** are the `<option>` lines in `contact.html`: Job opportunity / interview, Internship or graduate programme, Freelance dashboard or data project, Feedback on my projects, Mentorship or networking, Something else.
+
+### 7.2 Turn on form detection
+
+1. Netlify → **Projects → cathy-maps**. In the project's **left-hand menu** (not Project configuration), click **Forms**.
+2. Click **Enable form detection**.
+3. Redeploy so Netlify finds the form. The easiest way is any small commit on GitHub (e.g. edit `README.md` → **Commit changes**). Every commit triggers a new deploy.
+   - Or: **Deploys → Trigger deploy → Deploy project**, if that button is shown.
+
+> Netlify only registers forms during a deploy that happens **after** detection is enabled.
+
+### 7.3 Get messages by email
+
+1. **Project configuration → Notifications** tab → **Form submission notifications** → **Add notification → Email notification**.
+2. Fill in:
+
+   | Field | Value |
+   |---|---|
+   | Event to listen for | New form submission |
+   | Email to notify | your email address |
+   | Custom email subject line | e.g. `New message from your portfolio website`. This is a subject, **not** an email address. |
+   | Form | Any form (or `contact`) |
+
+3. **Save**.
+
+### 7.4 Test it
+
+1. Open the live Contact page (press **Ctrl + F5** first).
+2. Send a short test message and check for the green **"Thanks!"** confirmation.
+3. Check it appears in Netlify under **Forms → contact**, and arrives in your inbox (check spam too).
+4. Delete the test message in **Forms → contact**.
+
+### 7.5 Optional: hide the "Powered by Netlify" badge
+
+The badge sits at the bottom right and can cover the footer **Admin** link. To switch it off: **Project configuration → General → Powered by Netlify badge**.
+
+---
+
+## 8. Editing on GitHub
 
 Use GitHub for everything the admin can't change: page text, contact details, colours, layout.
 
@@ -231,7 +291,7 @@ Use GitHub for everything the admin can't change: page text, contact details, co
 | Colours, fonts, spacing | `css/style.css` |
 | Home page intro, stats | `index.html` |
 | About text | `about.html` |
-| Contact details | `contact.html` (and the contact box in `index.html`) |
+| Contact details, form topics | `contact.html` (and the contact box in `index.html`) |
 | Navigation / footer | every `.html` file |
 
 ### Option A: Single file (pencil)
@@ -252,7 +312,7 @@ Use this when the same change is needed in many files, e.g. the footer (it's on 
 
 ---
 
-## 8. Changing the colour scheme
+## 9. Changing the colour scheme
 
 All colours are labelled at the top of `css/style.css`:
 
@@ -277,7 +337,7 @@ Changes not showing? Press **Ctrl + F5** to clear the browser's old version.
 
 ---
 
-## 9. Troubleshooting
+## 10. Troubleshooting
 
 | Problem | Cause / fix |
 |---|---|
@@ -291,11 +351,14 @@ Changes not showing? Press **Ctrl + F5** to clear the browser's old version.
 | Keep getting logged out of admin | "Expire user access tokens" is ticked in the GitHub OAuth App. Untick it. |
 | Pressing `.` on GitHub does nothing | Go to `github.dev/kathy-Kat/cathy-maps` directly. |
 | Live site didn't update | Wait ~1 min, then **Ctrl + F5**. Check Netlify → **Deploys** for errors. |
-| "Powered by Netlify" badge covers the footer Admin link | Use the `/admin` link or bookmark directly. |
+| "Powered by Netlify" badge covers the footer Admin link | Turn it off: Project configuration → General → Powered by Netlify badge. |
+| Contact form says "Something went wrong" | Form detection is off, or there's been no deploy since enabling it. Enable it under **Forms**, then make any small commit to redeploy. |
+| No "Trigger deploy" button | Make any small commit on GitHub instead. It redeploys automatically. |
+| Form message not in inbox | Check spam; check the email notification under Project configuration → Notifications. |
 
 ---
 
-## 10. Quick reference
+## 11. Quick reference
 
 | What | Link |
 |---|---|
@@ -310,5 +373,6 @@ Changes not showing? Press **Ctrl + F5** to clear the browser's old version.
 **Where to make changes**
 
 - Projects, skills, roadmap → **Admin**
+- Contact form messages → **Netlify → Forms** and your inbox
 - Text, colours, layout → **GitHub** (pencil or github.dev)
 - The folder on your computer → backup only; don't re-upload it over newer changes
