@@ -1,0 +1,38 @@
+{
+  "websites": [
+    {
+      "title": "Katli Writes",
+      "url": "https://katliwrites.netlify.app",
+      "type": "Personal project",
+      "year": "2026",
+      "summary": "A personal journal about data, business and learning. I designed, built and deployed it from scratch: a playful editorial look, a filterable journal and a content editor for publishing new posts.",
+      "tools": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "Decap CMS",
+        "Netlify"
+      ],
+      "image": "images/websites/katli-writes-desktop.jpg",
+      "image_mobile": "images/websites/katli-writes-mobile.jpg",
+      "repo": ""
+    },
+    {
+      "title": "Cathy Maps (this site)",
+      "url": "https://cathy-maps.netlify.app",
+      "type": "Personal project",
+      "year": "2026",
+      "summary": "My data & BI portfolio. Content loads from data files, projects are filterable, the site has its own admin editor, and the contact form sends messages to my inbox.",
+      "tools": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "Decap CMS",
+        "Netlify Forms"
+      ],
+      "image": "images/websites/cathy-maps-desktop.jpg",
+      "image_mobile": "images/websites/cathy-maps-mobile.jpg",
+      "repo": "https://github.com/kathy-Kat/cathy-maps"
+    }
+  ]
+}
