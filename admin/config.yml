@@ -73,3 +73,28 @@ collections:
               - { name: title, label: Title, widget: string }
               - { name: current, label: "Current phase (shows NOW badge)", widget: boolean, default: false }
               - { name: items, label: Goals, widget: list, field: { name: item, label: Goal, widget: string } }
+
+      # ---------------- Websites I've designed ----------------
+      - name: websites
+        label: Websites (slideshow)
+        file: data/websites.json
+        fields:
+          - name: websites
+            label: Websites
+            label_singular: Website
+            widget: list
+            summary: "{{fields.title}}"
+            fields:
+              - { name: title, label: Website name, widget: string }
+              - { name: url, label: Live link, widget: string }
+              - name: type
+                label: Type
+                widget: select
+                options: [Personal project, Client project, Concept / practice]
+                default: Personal project
+              - { name: year, label: Year, widget: string, required: false }
+              - { name: summary, label: Short description, widget: text }
+              - { name: tools, label: Tools used, widget: list, field: { name: tool, label: Tool, widget: string } }
+              - { name: image, label: Desktop screenshot (wide), widget: image }
+              - { name: image_mobile, label: Phone screenshot (optional), widget: image, required: false }
+              - { name: repo, label: GitHub repository (optional), widget: string, required: false }
