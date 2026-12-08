@@ -1,7 +1,7 @@
 # Deployment Guide — Portfolio Website (GitHub + Netlify + Admin)
 
 **Author:** Catherine Maponya · **Created:** December 2026
-**Live site:** https://cathy-maps.netlify.app · **Admin:** https://cathy-maps.netlify.app/admin
+**Live site:** https://cathymaps.co.za · **Admin:** https://cathymaps.co.za/admin
 **Repository:** https://github.com/kathy-Kat/cathy-maps
 
 A step-by-step memo of how this portfolio was put online, from local files to a live site with an admin editor. Use it to repeat the process for a new site or to troubleshoot this one.
@@ -19,8 +19,9 @@ A step-by-step memo of how this portfolio was put online, from local files to a 
 7. [Contact form (Netlify Forms)](#7-contact-form-netlify-forms)
 8. [Editing on GitHub](#8-editing-on-github)
 9. [Changing the colour scheme](#9-changing-the-colour-scheme)
-10. [Troubleshooting](#10-troubleshooting)
-11. [Quick reference](#11-quick-reference)
+10. [Custom domain (cathymaps.co.za)](#10-custom-domain-cathymapscoza)
+11. [Troubleshooting](#11-troubleshooting)
+12. [Quick reference](#12-quick-reference)
 
 ---
 
@@ -131,7 +132,7 @@ The repository's main page should show the **folders at the top** (`admin`, `css
 
 | Setting | Value |
 |---|---|
-| Project name | `cathy-maps` (becomes `cathy-maps.netlify.app`) |
+| Project name | `cathy-maps` (becomes `cathy-maps.netlify.app`, the backup address) |
 | Branch to deploy | `main` |
 | Base directory | *leave empty* |
 | Build command | *leave empty* |
@@ -160,7 +161,7 @@ The admin page needs permission to save to your GitHub repository. You create a 
    | Field | Value |
    |---|---|
    | Application name | `Cathy Maps Admin` |
-   | Homepage URL | `https://cathy-maps.netlify.app` |
+   | Homepage URL | `https://cathymaps.co.za` |
    | Redirect URI (callback URL) | `https://api.netlify.com/auth/done` |
    | Allow wildcard matching | ☐ unticked |
    | Enable Device Flow | ☐ unticked |
@@ -199,7 +200,7 @@ If you rename the repository, update the `repo:` line.
 
 ### 5.4 Test it
 
-1. Go to **https://cathy-maps.netlify.app/admin/** (with the slash at the end).
+1. Go to **https://cathymaps.co.za/admin/** (with the slash at the end).
 2. You'll see the **Decap** logo and **Login with GitHub** → click it.
 3. A pop-up opens. Approve it. (If nothing happens, allow pop-ups for the site via the icon in the address bar.)
 4. You should see **Collections → Website content → Projects / Skills & Roadmap**. ✅
@@ -208,7 +209,7 @@ If you rename the repository, update the `repo:` line.
 
 ## 6. Using the admin page
 
-**Where:** https://cathy-maps.netlify.app/admin (bookmark it with **Ctrl + D**), or the **Admin** link in the footer of every page.
+**Where:** https://cathymaps.co.za/admin (bookmark it with **Ctrl + D**), or the **Admin** link in the footer of every page.
 
 | You can… | Where in admin |
 |---|---|
@@ -337,7 +338,44 @@ Changes not showing? Press **Ctrl + F5** to clear the browser's old version.
 
 ---
 
-## 10. Troubleshooting
+## 10. Custom domain (cathymaps.co.za)
+
+The site's own address is **https://cathymaps.co.za**, bought from **eStart Hosting** (renews 8 Dec each year, auto-renew on). `cathy-maps.netlify.app` still works as a backup address.
+
+### 10.1 Buy the domain
+
+- At checkout, **leave the nameserver boxes empty** (or default) unless you've set up another DNS service. Ignore offers to buy SSL: Netlify's HTTPS is free.
+
+### 10.2 Add it in Netlify
+
+1. **Netlify → cathy-maps → Domain management → Add a domain** → `cathymaps.co.za` → **Verify → Add domain**.
+2. Netlify adds both `cathymaps.co.za` (primary) and `www.cathymaps.co.za` (redirects to primary).
+
+### 10.3 Point the domain to Netlify (Netlify DNS)
+
+1. In Netlify: **Options** next to `cathymaps.co.za` → **Set up Netlify DNS** → click through. Netlify shows **4 nameservers**:
+
+   ```
+   dns1.p09.nsone.net
+   dns2.p09.nsone.net
+   dns3.p09.nsone.net
+   dns4.p09.nsone.net
+   ```
+
+2. In eStart's client area → **Domains**: **tick the box** next to the domain (otherwise you get "Please select at least one domain") → **Manage Nameservers** → enter the 4 nameservers → save.
+3. Wait. Netlify shows **"Netlify DNS propagating…"**, then **green ticks**. This took a few hours. HTTPS is added automatically.
+
+### 10.4 After the domain works
+
+- Replace `https://cathy-maps.netlify.app` with `https://cathymaps.co.za` in all `.html` files (link previews) and the README. Use github.dev → **Ctrl + Shift + H**.
+- Admin → **Websites (slideshow)** → update the Cathy Maps live link.
+- GitHub OAuth App → **Homepage URL** → `https://cathymaps.co.za` (optional; the admin login works either way).
+- Add the address to LinkedIn and your GitHub profile.
+- LinkedIn caches link previews: refresh at **linkedin.com/post-inspector**.
+
+---
+
+## 11. Troubleshooting
 
 | Problem | Cause / fix |
 |---|---|
@@ -345,7 +383,7 @@ Changes not showing? Press **Ctrl + F5** to clear the browser's old version.
 | Projects don't show when opening `index.html` | Opened by double-click. Use **Live Server**, or view the live site. |
 | Repository shows one `cathy-maps` folder | Outer folder was uploaded. Upload the **contents** instead. |
 | Site has no styling / no projects | `css`, `js` or `data` folder missing from GitHub. Upload the folder. |
-| `/admin` shows "Page not found" | Check the address: `cathy-maps.netlify.app/admin/`. |
+| `/admin` shows "Page not found" | Check the address: `cathymaps.co.za/admin/`. |
 | GitHub missing from Netlify's provider dropdown | Already installed. Edit it in the OAuth list instead. |
 | "Login with GitHub" does nothing | Pop-up blocked. Allow pop-ups for the site. |
 | Keep getting logged out of admin | "Expire user access tokens" is ticked in the GitHub OAuth App. Untick it. |
@@ -358,17 +396,18 @@ Changes not showing? Press **Ctrl + F5** to clear the browser's old version.
 
 ---
 
-## 11. Quick reference
+## 12. Quick reference
 
 | What | Link |
 |---|---|
-| Live site | https://cathy-maps.netlify.app |
-| Admin | https://cathy-maps.netlify.app/admin |
+| Live site | https://cathymaps.co.za (backup: https://cathy-maps.netlify.app) |
+| Admin | https://cathymaps.co.za/admin |
 | Repository | https://github.com/kathy-Kat/cathy-maps |
 | Browser editor | https://github.dev/kathy-Kat/cathy-maps |
 | Netlify dashboard | https://app.netlify.com |
 | GitHub OAuth Apps | https://github.com/settings/developers |
 | OAuth callback URL | `https://api.netlify.com/auth/done` |
+| Domain account | https://estarthosting.com/clientarea.php |
 
 **Where to make changes**
 
