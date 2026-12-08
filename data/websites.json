@@ -1,11 +1,13 @@
 {
   "websites": [
     {
-      "title": "Katli Writes",
-      "url": "https://katliwrites.netlify.app",
-      "type": "Personal project",
-      "year": "2026",
+      "image_mobile": "images/websites/katli-writes-mobile.jpg",
       "summary": "A personal journal about data, business and learning. I designed, built and deployed it from scratch: a playful editorial look, a filterable journal and a content editor for publishing new posts.",
+      "url": "https://katliwrites.netlify.app",
+      "repo": "",
+      "title": "Katli Writes",
+      "type": "Personal project",
+      "image": "images/websites/katli-writes-desktop.jpg",
       "tools": [
         "HTML",
         "CSS",
@@ -13,16 +15,16 @@
         "Decap CMS",
         "Netlify"
       ],
-      "image": "images/websites/katli-writes-desktop.jpg",
-      "image_mobile": "images/websites/katli-writes-mobile.jpg",
-      "repo": ""
+      "year": "2026"
     },
     {
-      "title": "Cathy Maps (this site)",
-      "url": "https://cathy-maps.netlify.app",
-      "type": "Personal project",
-      "year": "2026",
+      "image_mobile": "images/websites/cathy-maps-mobile.jpg",
       "summary": "My data & BI portfolio. Content loads from data files, projects are filterable, the site has its own admin editor, and the contact form sends messages to my inbox.",
+      "url": "https://cathymaps.co.za",
+      "repo": "https://github.com/kathy-Kat/cathy-maps",
+      "title": "Cathy Maps (this site)",
+      "type": "Personal project",
+      "image": "images/websites/cathy-maps-desktop.jpg",
       "tools": [
         "HTML",
         "CSS",
@@ -30,9 +32,7 @@
         "Decap CMS",
         "Netlify Forms"
       ],
-      "image": "images/websites/cathy-maps-desktop.jpg",
-      "image_mobile": "images/websites/cathy-maps-mobile.jpg",
-      "repo": "https://github.com/kathy-Kat/cathy-maps"
+      "year": "2026"
     }
   ]
 }
