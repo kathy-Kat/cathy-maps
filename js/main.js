@@ -180,3 +180,14 @@ if (track) {
     go(0); play();
   }).catch(function () { showLoadError(track); });
 }
+
+// ---------- Phone menu ----------
+var menuBtn = document.querySelector('.menu-btn'), menu = document.getElementById('site-menu');
+if (menuBtn && menu) {
+  menuBtn.addEventListener('click', function () {
+    var open = menu.classList.toggle('open');
+    menuBtn.setAttribute('aria-expanded', open);
+    menuBtn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+  });
+  menu.addEventListener('click', function (e) { if (e.target.tagName === 'A') { menu.classList.remove('open'); menuBtn.setAttribute('aria-expanded', false); } });
+}
