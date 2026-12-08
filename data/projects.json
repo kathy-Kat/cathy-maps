@@ -9,13 +9,14 @@
       "live": "",
       "featured": true,
       "title": "Global Sales Analytics",
-      "image": "",
+      "image": "<img width=\"1302\" height=\"741\" alt=\"image\" src=\"https://github.com/user-attachments/assets/d9eba259-14a9-43e2-ba95-329e0a072357\" />",
       "tools": [
+        "Microsoft Excel",
         "Power BI",
         "DAX",
         "Data modelling"
       ],
-      "description": "An interactive Power BI report exploring global sales performance. Users can slice revenue and sales trends by product, customer segment, country and time period.",
+      "description": "An interactive Power BI report designed using the MS Excel financials sample to provide insights into global sales performance.  Users can slice revenue and sales trends by product, customer segment, country and time period. The dashboard enables stakeholders to monitor key business metrics, identify trends, and make data-driven decisions.",
       "category": "Business Intelligence",
       "highlights": [
         "Sales by product and segment",
