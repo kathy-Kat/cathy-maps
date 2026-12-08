@@ -59,9 +59,9 @@
       "image": "",
       "tools": [
         "PostgreSQL",
-        "SQL",
-        "Snowflake",
-        "ETL"
+        "ETL",
+        "Data Cleaning",
+        "Data Analysis"
       ],
       "description": "A SQL-first business analysis of an e-commerce regional sales dataset. The project works through data exploration, cleaning and data quality checks, and applies ETL concepts as part of a modern data stack workflow.",
       "category": "SQL Analysis",
