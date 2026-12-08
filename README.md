@@ -27,7 +27,7 @@ BSc Mathematics & Information Systems student working towards a **Junior Data / 
 index.html        Home page
 projects.html     All projects with filters
 project.html      Individual project page
-skills.html       Tech stack and 2026 roadmap
+skills.html       Tech stack and 2027 roadmap
 about.html        About me
 contact.html      Contact details
 css/style.css     Styles
