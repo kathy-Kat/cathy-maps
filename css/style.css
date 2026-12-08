@@ -215,3 +215,11 @@ footer{padding:40px 0;font-size:13px;color:var(--muted)}footer .wrap{display:fle
   .nav nav#site-menu.open a.active{color:var(--blue)}
   .nav nav#site-menu.open .menu-only{display:block;border-bottom:0}
 }
+
+/* ---------- Dashboard screenshots on project cards and pages ---------- */
+.art{height:auto;aspect-ratio:16/9}
+.art img{object-position:top center}
+.art:has(img) .num,.art:has(img) .tool{display:none}
+.art:has(img){border-bottom:1px solid var(--line)}
+.detail-cover:has(img){height:auto;background:var(--surface);border:1px solid var(--line);box-shadow:0 24px 50px #17122b14}
+.detail-cover:has(img) img{position:static;width:100%;height:auto;display:block}
