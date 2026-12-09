@@ -18,6 +18,22 @@
       "year": "2026"
     },
     {
+      "title": "Screen/Time: Doomsday",
+      "url": "https://doomsday-cinema.netlify.app",
+      "type": "Concept / practice",
+      "year": "2026",
+      "summary": "A concept movie-night planner for a Johannesburg cinema event, with a dark, cinematic design. Visitors pick a date and a cinema, then get handed off to the cinema's own booking page to confirm sessions and seats.",
+      "tools": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "Netlify"
+      ],
+      "image": "images/websites/doomsday-cinema-desktop.jpg",
+      "image_mobile": "images/websites/doomsday-cinema-mobile.jpg",
+      "repo": ""
+    },
+    {
       "image_mobile": "images/websites/cathy-maps-mobile.jpg",
       "summary": "My data & BI portfolio. Content loads from data files, projects are filterable, the site has its own admin editor, and the contact form sends messages to my inbox.",
       "url": "https://cathymaps.co.za",
