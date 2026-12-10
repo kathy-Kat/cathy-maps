@@ -18,20 +18,20 @@
       "year": "2026"
     },
     {
-      "title": "Screen/Time: Doomsday",
-      "url": "https://doomsday-cinema.netlify.app",
-      "type": "Concept / practice",
-      "year": "2026",
+      "image_mobile": "images/websites/doomsday-cinema-mobile.jpg",
       "summary": "A concept movie-night planner for a Johannesburg cinema event, with a dark, cinematic design. Visitors pick a date and a cinema, then get handed off to the cinema's own booking page to confirm sessions and seats.",
+      "url": "https://doomsday-cinema.netlify.app",
+      "repo": "",
+      "title": "Screen/Time: Doomsday",
+      "type": "Concept / practice",
+      "image": "images/websites/doomsday-cinema-desktop.jpg",
       "tools": [
         "HTML",
         "CSS",
         "JavaScript",
         "Netlify"
       ],
-      "image": "images/websites/doomsday-cinema-desktop.jpg",
-      "image_mobile": "images/websites/doomsday-cinema-mobile.jpg",
-      "repo": ""
+      "year": "2026"
     },
     {
       "image_mobile": "images/websites/cathy-maps-mobile.jpg",
@@ -49,6 +49,23 @@
         "Netlify Forms"
       ],
       "year": "2026"
+    },
+    {
+      "type": "Personal project",
+      "title": "Pin & Plate",
+      "url": "https://pinandplate.netlify.app",
+      "year": "2026",
+      "summary": "A playful restaurant guide for Gauteng with a personal bucket list. Visitors browse places by mood, pin favourites on an interactive map, tick off places they've visited and keep a short journal. Saved places stay in the visitor's own browser, and a colour picker in the footer switches between four themes",
+      "tools": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "Leaflet",
+        "OpenStreetMap",
+        "Netlify"
+      ],
+      "repo": "https://github.com/kathy-Kat/Pin-and-Plate",
+      "image": "/images/uploads/screenshot-2026-12-10-195938.png"
     }
   ]
 }
