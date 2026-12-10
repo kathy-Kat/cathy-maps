@@ -1,0 +1,3 @@
+# Keep the admin page out of search results
+/admin/*
+  X-Robots-Tag: noindex, nofollow
