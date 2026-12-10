@@ -49,23 +49,6 @@
         "Netlify Forms"
       ],
       "year": "2026"
-    },
-    {
-      "type": "Personal project",
-      "title": "Pin & Plate",
-      "url": "https://pinandplate.netlify.app",
-      "year": "2026",
-      "summary": "A playful restaurant guide for Gauteng with a personal bucket list. Visitors browse places by mood, pin favourites on an interactive map, tick off places they've visited and keep a short journal. Saved places stay in the visitor's own browser, and a colour picker in the footer switches between four themes",
-      "tools": [
-        "HTML",
-        "CSS",
-        "JavaScript",
-        "Leaflet",
-        "OpenStreetMap",
-        "Netlify"
-      ],
-      "repo": "https://github.com/kathy-Kat/Pin-and-Plate",
-      "image": "/images/uploads/screenshot-2026-12-10-195938.png"
     }
   ]
 }
