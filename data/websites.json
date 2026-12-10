@@ -18,20 +18,38 @@
       "year": "2026"
     },
     {
-      "image_mobile": "images/websites/doomsday-cinema-mobile.jpg",
-      "summary": "A concept movie-night planner for a Johannesburg cinema event, with a dark, cinematic design. Visitors pick a date and a cinema, then get handed off to the cinema's own booking page to confirm sessions and seats.",
-      "url": "https://doomsday-cinema.netlify.app",
-      "repo": "",
       "title": "Screen/Time: Doomsday",
+      "url": "https://doomsday-cinema.netlify.app",
       "type": "Concept / practice",
-      "image": "images/websites/doomsday-cinema-desktop.jpg",
+      "year": "2026",
+      "summary": "A concept movie-night planner for a Johannesburg cinema event, with a dark, cinematic design. Visitors pick a date and a cinema, then get handed off to the cinema's own booking page to confirm sessions and seats.",
       "tools": [
         "HTML",
         "CSS",
         "JavaScript",
         "Netlify"
       ],
-      "year": "2026"
+      "image": "images/websites/doomsday-cinema-desktop.jpg",
+      "image_mobile": "images/websites/doomsday-cinema-mobile.jpg",
+      "repo": ""
+    },
+    {
+      "title": "Pin & Plate",
+      "url": "https://pinandplate.netlify.app",
+      "type": "Personal project",
+      "year": "2026",
+      "summary": "A playful guide to restaurants and hidden gems around Gauteng, with a personal bucket list. Visitors browse places by mood, pin favourites on an interactive map, tick off where they've been and keep a little journal. Saved places stay in the visitor's own browser, and a colour picker in the footer switches between four themes.",
+      "tools": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "Leaflet",
+        "OpenStreetMap",
+        "Netlify"
+      ],
+      "image": "images/websites/pin-and-plate-desktop.jpg",
+      "image_mobile": "images/websites/pin-and-plate-mobile.jpg",
+      "repo": "https://github.com/kathy-Kat/Pin-and-Plate"
     },
     {
       "image_mobile": "images/websites/cathy-maps-mobile.jpg",
