@@ -223,3 +223,41 @@ footer{padding:40px 0;font-size:13px;color:var(--muted)}footer .wrap{display:fle
 .art:has(img){border-bottom:1px solid var(--line)}
 .detail-cover:has(img){height:auto;background:var(--surface);border:1px solid var(--line);box-shadow:0 24px 50px #17122b14}
 .detail-cover:has(img) img{position:static;width:100%;height:auto;display:block}
+
+/* ===== VIBRANT UPDATE: colour blocks + soft cards ===== */
+:root{--coral:#ff6b6b;--pink:#ff5fa2}
+/* hero: soft colour shapes behind the code box */
+.hero{position:relative;isolation:isolate}
+.hero::before{content:"";position:absolute;z-index:-1;width:420px;height:420px;border-radius:50%;background:var(--orange);right:4%;top:50%;transform:translateY(-55%);opacity:.9}
+.hero::after{content:"";position:absolute;z-index:-1;width:170px;height:170px;border-radius:50%;background:var(--coral);right:34%;bottom:8%;opacity:.9}
+/* project cards: colour bar on top */
+.proj{border-top:5px solid var(--blue)}
+.proj:nth-child(3n+2){border-top-color:var(--orange)}
+.proj:nth-child(3n+3){border-top-color:var(--coral)}
+.filters button.on{background:var(--blue);border-color:var(--blue)}
+/* roadmap: tinted cards */
+.road{border-top:0;gap:18px}
+.phase{background:#efe9ff;border-radius:10px;padding:26px}
+.phase:nth-child(2){background:#fff4cc}.phase:nth-child(3){background:#ffe3e3}
+.phase::before{display:none}
+.phase.now{background:var(--blue);color:#fff}.phase.now ul,.phase.now .mono{color:#e7e0ff}
+.phase.now .badge{background:var(--orange);color:var(--ink)}
+/* websites band: soft lilac */
+.webwork{background:#f1ebff}
+/* stats: floating white cards with violet-to-pink numbers */
+.stats{background:transparent;border:0}
+.stats .wrap{gap:16px}
+.stat{background:#ffffffcc;border:1px solid #fff;border-radius:16px;padding:24px 26px!important;box-shadow:0 18px 40px #5b2cff14}
+.stat b{background:linear-gradient(90deg,var(--blue),var(--pink));-webkit-background-clip:text;background-clip:text;color:transparent}
+/* work-with-me strip: soft card + gradient button */
+.workwithme{border-radius:16px;border-color:#fff;box-shadow:0 18px 40px #17122b0f}
+.workwithme .btn-dark{background:linear-gradient(90deg,var(--blue),var(--pink))}
+.workwithme .btn-dark:hover{filter:brightness(1.08)}
+/* contact box: violet-to-pink gradient */
+.contact{background:linear-gradient(120deg,var(--blue),var(--pink));border-radius:20px}
+/* phones: keep the shapes behind the code box, not the text */
+@media(max-width:900px){
+  .hero::before{width:240px;height:240px;right:-50px;top:auto;bottom:40px;transform:none}
+  .hero::after{width:110px;height:110px;right:auto;left:-30px;bottom:10px}
+}
+main{overflow-x:clip}
