@@ -3,6 +3,11 @@
 Personal portfolio website showcasing my data analytics and business intelligence projects in **SQL, Power BI and Looker Studio**.
 
 🔗 **Live site:** https://cathymaps.co.za
+<br>
+
+### Preview
+<img width="1802" height="900" alt="image" src="https://github.com/user-attachments/assets/cb647f58-1ec9-4245-90db-635519085f86" />
+<br>
 
 ## About me
 BSc Mathematics & Information Systems student working towards a **Junior Data / BI Analyst** role. I'm interested in business intelligence, data storytelling and football analytics.
